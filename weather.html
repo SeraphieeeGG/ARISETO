@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSmart — Weather</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo-icon">🌾</span>
+    <span>AgriSmart</span>
+  </div>
+  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+  <div class="page-title">🌤️ Weather &amp; Alerts</div>
+
+  <!-- LOCATION BAR -->
+  <div class="location-bar">
+    <div class="loc-left">
+      <span>📍</span>
+      <span id="locationName">San Miguel, Bulacan</span>
+    </div>
+    <span class="change-loc" onclick="changeLocation()">Change ✏️</span>
+  </div>
+
+  <!-- CURRENT WEATHER CARD -->
+  <div class="card" style="background:linear-gradient(135deg,#2E7D32,#4CAF50);color:#fff;margin-bottom:14px;">
+    <div style="font-size:0.8rem;opacity:0.8;margin-bottom:8px;">Current Weather · Updated just now</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div>
+        <div style="font-size:3.5rem;font-weight:800;line-height:1;">32°</div>
+        <div style="font-size:1rem;opacity:0.9;">Partly Cloudy</div>
+        <div style="font-size:0.82rem;opacity:0.75;margin-top:2px;">Feels like 36°C</div>
+      </div>
+      <div style="font-size:4.5rem;">⛅</div>
+    </div>
+    <div style="display:flex;gap:0;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden;">
+      <div style="flex:1;padding:10px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:1.1rem;">💧</div>
+        <div style="font-size:0.95rem;font-weight:700;">78%</div>
+        <div style="font-size:0.7rem;opacity:0.8;">Humidity</div>
+      </div>
+      <div style="flex:1;padding:10px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:1.1rem;">💨</div>
+        <div style="font-size:0.95rem;font-weight:700;">12 km/h</div>
+        <div style="font-size:0.7rem;opacity:0.8;">Wind</div>
+      </div>
+      <div style="flex:1;padding:10px;text-align:center;border-right:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:1.1rem;">🌧️</div>
+        <div style="font-size:0.95rem;font-weight:700;">0 mm</div>
+        <div style="font-size:0.7rem;opacity:0.8;">Rainfall</div>
+      </div>
+      <div style="flex:1;padding:10px;text-align:center;">
+        <div style="font-size:1.1rem;">☀️</div>
+        <div style="font-size:0.95rem;font-weight:700;">UV 8</div>
+        <div style="font-size:0.7rem;opacity:0.8;">UV Index</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-DAY FORECAST -->
+  <div class="card">
+    <div class="card-title">📅 5-Day Forecast</div>
+    <div class="forecast-row">
+      <div class="forecast-day">
+        <div class="f-day">Mon</div>
+        <div class="f-icon">⛅</div>
+        <div class="f-temp">31°C</div>
+        <div style="font-size:0.7rem;color:var(--blue);">0mm</div>
+      </div>
+      <div class="forecast-day" style="background:#FFF3E0;border:1.5px solid var(--orange);">
+        <div class="f-day" style="color:var(--orange);">Tue</div>
+        <div class="f-icon">🌧️</div>
+        <div class="f-temp">28°C</div>
+        <div style="font-size:0.7rem;color:var(--blue);">18mm</div>
+      </div>
+      <div class="forecast-day" style="background:#FFF3E0;border:1.5px solid var(--orange);">
+        <div class="f-day" style="color:var(--orange);">Wed</div>
+        <div class="f-icon">⛈️</div>
+        <div class="f-temp">27°C</div>
+        <div style="font-size:0.7rem;color:var(--blue);">32mm</div>
+      </div>
+      <div class="forecast-day">
+        <div class="f-day">Thu</div>
+        <div class="f-icon">🌤️</div>
+        <div class="f-temp">30°C</div>
+        <div style="font-size:0.7rem;color:var(--blue);">5mm</div>
+      </div>
+      <div class="forecast-day">
+        <div class="f-day">Fri</div>
+        <div class="f-icon">☀️</div>
+        <div class="f-temp">33°C</div>
+        <div style="font-size:0.7rem;color:var(--blue);">0mm</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FARMING ALERTS -->
+  <div class="card">
+    <div class="card-title">🚨 Farming Alerts</div>
+
+    <div class="alert alert-red">
+      <span class="alert-icon">🔴</span>
+      <div>
+        <strong>Heavy Rain Expected Tue–Wed</strong>
+        Delay fertilizer application to avoid nutrient runoff. Estimated 32mm rainfall on Wednesday.
+      </div>
+    </div>
+
+    <div class="alert alert-yellow">
+      <span class="alert-icon">🟡</span>
+      <div>
+        <strong>High Humidity (78%)</strong>
+        Conditions favorable for fungal disease development. Monitor rice leaves for blast and brown spot symptoms.
+      </div>
+    </div>
+
+    <div class="alert alert-orange">
+      <span class="alert-icon">🟠</span>
+      <div>
+        <strong>High UV Index (8) Today</strong>
+        Avoid field work between 10AM–2PM. Ensure adequate irrigation to prevent heat stress on crops.
+      </div>
+    </div>
+
+    <div class="alert alert-green" style="margin-bottom:0;">
+      <span class="alert-icon">🟢</span>
+      <div>
+        <strong>Good Conditions Friday–Saturday</strong>
+        Clear skies and moderate temperature (33°C) expected. Ideal for pesticide application and field inspection.
+      </div>
+    </div>
+  </div>
+
+  <!-- FARMING TIPS -->
+  <div class="card">
+    <div class="card-title">💡 Farming Tips Based on Weather</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="border-left:4px solid var(--green-light);padding:10px 12px;background:var(--green-pale);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+        <div style="font-weight:700;font-size:0.88rem;margin-bottom:3px;">🌧️ Before Heavy Rain</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Postpone fertilizer and pesticide application. Check field drainage to prevent waterlogging. Secure any loose farm equipment.</div>
+      </div>
+      <div style="border-left:4px solid var(--yellow);padding:10px 12px;background:var(--yellow-pale);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+        <div style="font-weight:700;font-size:0.88rem;margin-bottom:3px;">☀️ After Rain Clears (Friday)</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Best time to apply systemic fungicide. Inspect crops for disease symptoms that may have developed during wet period.</div>
+      </div>
+      <div style="border-left:4px solid var(--blue);padding:10px 12px;background:var(--blue-pale);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+        <div style="font-weight:700;font-size:0.88rem;margin-bottom:3px;">💧 Irrigation Advice</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">With 32mm rain expected Wednesday, skip irrigation Tuesday–Thursday. Resume normal schedule Friday if soil moisture is low.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOURLY FORECAST -->
+  <div class="card">
+    <div class="card-title">🕐 Today's Hourly Forecast</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">Now</div>
+        <div style="font-size:1.2rem;">⛅</div>
+        <div style="font-weight:700;">32°</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">3PM</div>
+        <div style="font-size:1.2rem;">⛅</div>
+        <div style="font-weight:700;">33°</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">6PM</div>
+        <div style="font-size:1.2rem;">🌤️</div>
+        <div style="font-weight:700;">30°</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">9PM</div>
+        <div style="font-size:1.2rem;">🌙</div>
+        <div style="font-weight:700;">27°</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">12AM</div>
+        <div style="font-size:1.2rem;">🌙</div>
+        <div style="font-weight:700;">25°</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;min-width:50px;font-size:0.78rem;">
+        <div style="color:var(--text-muted);">6AM</div>
+        <div style="font-size:1.2rem;">🌤️</div>
+        <div style="font-weight:700;">26°</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-note">
+    🌐 Weather data powered by OpenWeatherMap API · Farming alerts are rule-based and updated every 3 hours.
+  </div>
+
+</div><!-- end .page -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="index.html">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </a>
+  <a href="disease.html">
+    <span class="nav-icon">🌿</span>
+    <span>Disease</span>
+  </a>
+  <a href="calendar.html">
+    <span class="nav-icon">📅</span>
+    <span>Calendar</span>
+  </a>
+  <a href="weather.html" class="active">
+    <span class="nav-icon">🌤️</span>
+    <span>Weather</span>
+  </a>
+  <a href="records.html">
+    <span class="nav-icon">📊</span>
+    <span>Records</span>
+  </a>
+</nav>
+
+<script>
+  function changeLocation() {
+    const loc = prompt('Enter your location (e.g. Cabanatuan, Nueva Ecija):');
+    if (loc && loc.trim()) {
+      document.getElementById('locationName').textContent = loc.trim();
+    }
+  }
+</script>
+
+</body>
+</html>

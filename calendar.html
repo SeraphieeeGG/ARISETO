@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSmart — Crop Calendar</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo-icon">🌾</span>
+    <span>AgriSmart</span>
+  </div>
+  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page">
+
+  <div class="page-title">📅 Crop Calendar</div>
+
+  <!-- CROP TABS -->
+  <div class="crop-tabs">
+    <button class="crop-tab active" onclick="switchCrop('rice', this)">🌾 Rice</button>
+    <button class="crop-tab" onclick="switchCrop('corn', this)">🌽 Corn</button>
+    <button class="crop-tab" onclick="switchCrop('onion', this)">🧅 Onion</button>
+  </div>
+
+  <!-- PLANTING DATE INPUT -->
+  <div class="card" style="padding:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="flex:1;">
+        <label class="form-label" for="plantingDate">Planting Date</label>
+        <input type="date" class="form-control" id="plantingDate" onchange="updateDates()" />
+      </div>
+      <div style="text-align:center;padding-top:20px;">
+        <div style="font-size:0.75rem;color:var(--text-muted);">Est. Harvest</div>
+        <div style="font-weight:700;color:var(--green-dark);font-size:0.9rem;" id="harvestDate">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="card" style="padding:14px;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+      <span style="font-size:0.82rem;font-weight:600;">Season Progress</span>
+      <span style="font-size:0.82rem;color:var(--green-dark);font-weight:700;" id="progressPct">43%</span>
+    </div>
+    <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
+      <div id="seasonProgress" style="height:100%;width:43%;background:var(--green-light);border-radius:4px;transition:width 0.5s;"></div>
+    </div>
+    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;" id="currentWeekLabel">Currently at Week 6 of 14</div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div id="calendarTimeline"></div>
+
+  <!-- REMINDER MODAL -->
+  <div class="modal-overlay" id="reminderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🔔 Set Reminder</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Activity</label>
+        <input type="text" class="form-control" id="reminderActivity" readonly />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reminder Date</label>
+        <input type="date" class="form-control" id="reminderDate" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note (optional)</label>
+        <input type="text" class="form-control" id="reminderNote" placeholder="e.g. Buy fertilizer first" />
+      </div>
+      <button class="btn btn-dark btn-full" onclick="saveReminder()">🔔 Save Reminder</button>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="index.html">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </a>
+  <a href="disease.html">
+    <span class="nav-icon">🌿</span>
+    <span>Disease</span>
+  </a>
+  <a href="calendar.html" class="active">
+    <span class="nav-icon">📅</span>
+    <span>Calendar</span>
+  </a>
+  <a href="weather.html">
+    <span class="nav-icon">🌤️</span>
+    <span>Weather</span>
+  </a>
+  <a href="records.html">
+    <span class="nav-icon">📊</span>
+    <span>Records</span>
+  </a>
+</nav>
+
+<script>
+  const cropData = {
+    rice: {
+      duration: 14, // weeks
+      activities: [
+        { weeks: "Week 1–2", title: "Land Preparation", color: "blue", icon: "🚜",
+          desc: "Plow and harrow the field 2–3 times. Apply basal fertilizer (complete fertilizer 14-14-14). Prepare seedbed for seedlings.", status: "completed" },
+        { weeks: "Week 3–4", title: "Seedling Care / Transplanting", color: "green", icon: "🌱",
+          desc: "Transplant 21-day-old seedlings at 2–3 seedlings per hill. Maintain 2–3 cm water level. Apply pre-emergence herbicide.", status: "completed" },
+        { weeks: "Week 5–6", title: "Fertilizer Application", color: "yellow", icon: "⚗️",
+          desc: "Apply urea (46-0-0) at tillering stage. Maintain 5 cm water level. Monitor for early signs of disease.", status: "inprogress" },
+        { weeks: "Week 7–8", title: "Pest Monitoring", color: "orange", icon: "🔍",
+          desc: "Check for stem borers, leaf folders, and brown plant hoppers. Apply insecticide if pest population exceeds threshold.", status: "upcoming" },
+        { weeks: "Week 9–10", title: "Irrigation Management", color: "blue", icon: "💧",
+          desc: "Maintain 5 cm water level during panicle initiation. Apply potassium fertilizer. Monitor for neck blast disease.", status: "upcoming" },
+        { weeks: "Week 11–12", title: "Pre-Harvest Preparation", color: "red", icon: "📋",
+          desc: "Stop irrigation 2 weeks before harvest. Drain field completely. Check grain maturity — 80–85% golden yellow grains.", status: "upcoming" },
+        { weeks: "Week 13–14", title: "Harvest", color: "green", icon: "🌾",
+          desc: "Harvest when 80–85% of grains are golden yellow. Use combine harvester or manual harvesting. Dry grains to 14% moisture.", status: "upcoming" }
+      ]
+    },
+    corn: {
+      duration: 12,
+      activities: [
+        { weeks: "Week 1–2", title: "Land Preparation & Planting", color: "blue", icon: "🚜",
+          desc: "Plow and harrow field. Plant seeds 5–7 cm deep, 75 cm between rows, 25 cm between hills. Apply basal fertilizer.", status: "completed" },
+        { weeks: "Week 3–4", title: "Germination & Early Growth", color: "green", icon: "🌱",
+          desc: "Thin to 1 plant per hill. Apply pre-emergence herbicide. First irrigation if no rainfall.", status: "completed" },
+        { weeks: "Week 5–6", title: "Side-Dress Fertilization", color: "yellow", icon: "⚗️",
+          desc: "Apply urea at knee-high stage (V6). Hill up soil around base of plants. Control weeds manually or with herbicide.", status: "inprogress" },
+        { weeks: "Week 7–8", title: "Tasseling & Silking", color: "orange", icon: "🌽",
+          desc: "Critical pollination period. Ensure adequate moisture. Monitor for corn borer and armyworm. Avoid pesticide during pollination.", status: "upcoming" },
+        { weeks: "Week 9–10", title: "Grain Fill", color: "blue", icon: "💧",
+          desc: "Maintain soil moisture during grain fill. Apply foliar fertilizer. Monitor for ear rot and aflatoxin risk.", status: "upcoming" },
+        { weeks: "Week 11–12", title: "Harvest", color: "green", icon: "🌽",
+          desc: "Harvest when husks are dry and brown, kernels are hard. Dry to 13–14% moisture. Store in cool, dry place.", status: "upcoming" }
+      ]
+    },
+    onion: {
+      duration: 16,
+      activities: [
+        { weeks: "Week 1–2", title: "Seedbed Preparation", color: "blue", icon: "🚜",
+          desc: "Prepare raised seedbeds 1m wide. Apply complete fertilizer and organic matter. Sow seeds thinly, cover lightly.", status: "completed" },
+        { weeks: "Week 3–5", title: "Seedling Stage", color: "green", icon: "🌱",
+          desc: "Water seedlings twice daily. Apply liquid fertilizer weekly. Thin seedlings to 2–3 cm apart. Control damping-off disease.", status: "completed" },
+        { weeks: "Week 6–7", title: "Transplanting", color: "yellow", icon: "🧅",
+          desc: "Transplant 40–45 day old seedlings. Space 10 cm x 15 cm. Apply basal fertilizer. Irrigate immediately after transplanting.", status: "inprogress" },
+        { weeks: "Week 8–10", title: "Vegetative Growth", color: "orange", icon: "⚗️",
+          desc: "Apply nitrogen fertilizer every 2 weeks. Maintain soil moisture. Control thrips and purple blotch disease.", status: "upcoming" },
+        { weeks: "Week 11–13", title: "Bulb Development", color: "blue", icon: "💧",
+          desc: "Reduce nitrogen, increase potassium and phosphorus. Maintain consistent irrigation. Monitor for bulb rot.", status: "upcoming" },
+        { weeks: "Week 14–15", title: "Maturation", color: "red", icon: "📋",
+          desc: "Reduce irrigation. Tops will begin to fall over naturally. Do not bend tops manually — wait for natural lodging.", status: "upcoming" },
+        { weeks: "Week 16", title: "Harvest & Curing", color: "green", icon: "🧅",
+          desc: "Harvest when 50–75% of tops have fallen. Pull bulbs and cure in field for 5–7 days. Store in well-ventilated area.", status: "upcoming" }
+      ]
+    }
+  };
+
+  let currentCrop = 'rice';
+
+  function switchCrop(crop, btn) {
+    currentCrop = crop;
+    document.querySelectorAll('.crop-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderCalendar();
+    updateDates();
+  }
+
+  function renderCalendar() {
+    const data = cropData[currentCrop];
+    const container = document.getElementById('calendarTimeline');
+    container.innerHTML = '';
+
+    data.activities.forEach((act, i) => {
+      const statusBadge = act.status === 'completed'
+        ? '<span class="badge badge-green">✅ Completed</span>'
+        : act.status === 'inprogress'
+        ? '<span class="badge badge-yellow">🔄 In Progress</span>'
+        : '<span class="badge badge-gray">⏳ Upcoming</span>';
+
+      const card = document.createElement('div');
+      card.className = 'timeline-card ' + act.color;
+      card.innerHTML = `
+        <div class="timeline-week">${act.icon} ${act.weeks}</div>
+        <div class="timeline-title">${act.title}</div>
+        <div class="timeline-desc">${act.desc}</div>
+        <div class="timeline-footer">
+          ${statusBadge}
+          <button class="btn btn-sm btn-outline" onclick="openReminder('${act.title}')">🔔 Remind</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function updateDates() {
+    const input = document.getElementById('plantingDate').value;
+    if (!input) return;
+    const planting = new Date(input);
+    const weeks = cropData[currentCrop].duration;
+    const harvest = new Date(planting);
+    harvest.setDate(harvest.getDate() + weeks * 7);
+    document.getElementById('harvestDate').textContent = harvest.toLocaleDateString('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    // Calculate current week based on today
+    const today = new Date();
+    const diffDays = Math.floor((today - planting) / (1000 * 60 * 60 * 24));
+    const currentWeek = Math.max(1, Math.min(weeks, Math.ceil(diffDays / 7)));
+    const pct = Math.round((currentWeek / weeks) * 100);
+    document.getElementById('seasonProgress').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('currentWeekLabel').textContent = 'Currently at Week ' + currentWeek + ' of ' + weeks;
+  }
+
+  function openReminder(activity) {
+    document.getElementById('reminderActivity').value = activity;
+    document.getElementById('reminderModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('reminderModal').classList.remove('open');
+  }
+
+  function saveReminder() {
+    const activity = document.getElementById('reminderActivity').value;
+    const date = document.getElementById('reminderDate').value;
+    if (!date) { alert('Please select a reminder date.'); return; }
+    closeModal();
+    // Show confirmation
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--green-dark);color:#fff;padding:10px 20px;border-radius:24px;font-size:0.85rem;font-weight:600;z-index:3000;box-shadow:0 4px 12px rgba(0,0,0,0.2);';
+    toast.textContent = '🔔 Reminder set for ' + activity;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // Set default planting date to today
+  const today = new Date();
+  const todayStr = today.toISOString().split('T')[0];
+  document.getElementById('plantingDate').value = todayStr;
+
+  renderCalendar();
+  updateDates();
+</script>
+
+</body>
+</html>

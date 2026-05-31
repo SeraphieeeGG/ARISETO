@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriSmart — Farming Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="logo-icon">🌾</span>
+    <span>AgriSmart</span>
+  </div>
+  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page" style="display:flex;flex-direction:column;height:calc(100vh - 60px - 65px);padding-bottom:0;">
+
+  <!-- HEADER -->
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 0 8px;flex-shrink:0;">
+    <div style="width:42px;height:42px;background:var(--green-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🤖</div>
+    <div>
+      <div style="font-weight:700;font-size:0.95rem;">AgriSmart Assistant</div>
+      <div style="font-size:0.75rem;color:var(--green-light);display:flex;align-items:center;gap:4px;">
+        <span style="width:7px;height:7px;background:var(--green-light);border-radius:50%;display:inline-block;"></span>
+        Online · NLP Intent Classifier
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT WRAPPER -->
+  <div class="chat-wrapper" style="flex:1;min-height:0;">
+
+    <!-- MESSAGES -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Initial bot message -->
+      <div class="chat-bubble bot">
+        <div class="bubble-sender">🤖 AgriSmart</div>
+        Kumusta! I'm your AgriSmart farming assistant. Ask me anything about <strong>rice, corn, or onion</strong> farming! 🌾<br><br>
+        I can help with diseases, fertilizer, pests, irrigation, harvest timing, and more.
+      </div>
+
+      <!-- Demo conversation -->
+      <div class="chat-bubble user">
+        <div class="bubble-sender">You</div>
+        my rice leaves are turning yellow
+      </div>
+      <div class="chat-bubble bot">
+        <div class="bubble-sender">🤖 AgriSmart</div>
+        Yellow leaves in rice can indicate several issues:<br><br>
+        1️⃣ <strong>Nitrogen deficiency</strong> — Apply urea (46-0-0) at 50 kg/ha. Yellowing starts from older leaves.<br><br>
+        2️⃣ <strong>Iron deficiency (bronzing)</strong> — Common in flooded fields. Drain field temporarily and apply iron sulfate.<br><br>
+        3️⃣ <strong>Tungro virus</strong> — Check for green leafhoppers (vector). Infected plants are stunted with yellow-orange leaves.<br><br>
+        Can you describe the pattern? Is it the whole leaf or just the tips? Is it spreading?
+      </div>
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="chat-suggestions" id="suggestions">
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">🌿 Rice diseases</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">⚗️ When to fertilize?</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">🐛 Pest control</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">🌾 Harvest time</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">💧 Irrigation tips</button>
+      <button class="suggestion-chip" onclick="sendSuggestion(this)">🌽 Corn planting</button>
+    </div>
+
+    <!-- INPUT ROW -->
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Magtanong tungkol sa iyong pananim..." onkeydown="handleKey(event)" />
+      <button class="chat-send-btn" onclick="sendMessage()" aria-label="Send">📤</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="index.html">
+    <span class="nav-icon">🏠</span>
+    <span>Home</span>
+  </a>
+  <a href="disease.html">
+    <span class="nav-icon">🌿</span>
+    <span>Disease</span>
+  </a>
+  <a href="calendar.html">
+    <span class="nav-icon">📅</span>
+    <span>Calendar</span>
+  </a>
+  <a href="weather.html">
+    <span class="nav-icon">🌤️</span>
+    <span>Weather</span>
+  </a>
+  <a href="records.html">
+    <span class="nav-icon">📊</span>
+    <span>Records</span>
+  </a>
+</nav>
+
+<script>
+  // Intent-based response system (simulates NLP classifier)
+  const intents = [
+    {
+      keywords: ['yellow', 'yellowing', 'dilaw', 'yellow leaves', 'naninilaw'],
+      response: `Yellow leaves can mean:<br><br>1️⃣ <strong>Nitrogen deficiency</strong> — Apply urea at 50 kg/ha. Yellowing starts from older/lower leaves.<br>2️⃣ <strong>Iron deficiency</strong> — Drain field temporarily, apply iron sulfate foliar spray.<br>3️⃣ <strong>Tungro virus</strong> — Look for green leafhoppers. Remove infected plants immediately.<br><br>💡 Check if yellowing is uniform or patchy — this helps identify the cause.`
+    },
+    {
+      keywords: ['fertilizer', 'pataba', 'urea', 'fertilize', 'abono', 'nitrogen', 'npk'],
+      response: `Fertilizer timing for rice:<br><br>🌱 <strong>Basal (at planting)</strong> — Apply 14-14-14 complete fertilizer at 200 kg/ha.<br>🌾 <strong>Tillering (Week 5–6)</strong> — Apply urea (46-0-0) at 50 kg/ha.<br>🌾 <strong>Panicle initiation (Week 9)</strong> — Apply urea + potassium at 30 kg/ha each.<br><br>⚠️ Never apply fertilizer before heavy rain — it will wash away and cause runoff.`
+    },
+    {
+      keywords: ['harvest', 'ani', 'pag-aani', 'when to harvest', 'kailan mag-ani', 'mature', 'maturity'],
+      response: `Harvest timing guide:<br><br>🌾 <strong>Rice</strong> — Harvest when 80–85% of grains are golden yellow. Usually 110–120 days after transplanting.<br>🌽 <strong>Corn</strong> — Harvest when husks are dry and brown, kernels are hard. 90–100 days after planting.<br>🧅 <strong>Onion</strong> — Harvest when 50–75% of tops have naturally fallen over. 100–120 days after transplanting.<br><br>💡 Harvest in the morning to reduce moisture content.`
+    },
+    {
+      keywords: ['pest', 'insect', 'worm', 'bug', 'stem borer', 'leaf folder', 'aphid', 'thrips', 'hoppers', 'kulisap', 'uod'],
+      response: `Common rice pests and control:<br><br>🐛 <strong>Stem Borer</strong> — Look for dead hearts (vegetative) or white ears (reproductive). Apply chlorpyrifos or cartap at threshold (1 egg mass/m²).<br>🐛 <strong>Leaf Folder</strong> — Leaves rolled into tubes. Apply lambda-cyhalothrin if >50% of tillers are affected.<br>🦗 <strong>Brown Plant Hopper</strong> — Causes "hopperburn." Apply buprofezin or imidacloprid. Avoid broad-spectrum insecticides that kill natural enemies.`
+    },
+    {
+      keywords: ['water', 'irrigation', 'tubig', 'patubig', 'flood', 'drain', 'basa'],
+      response: `Irrigation guide for rice:<br><br>💧 <strong>Transplanting to tillering</strong> — Maintain 2–5 cm water level.<br>💧 <strong>Panicle initiation to heading</strong> — Maintain 5 cm water level (critical stage).<br>💧 <strong>Grain fill</strong> — Alternate wetting and drying (AWD) to save water.<br>💧 <strong>2 weeks before harvest</strong> — Drain field completely.<br><br>⚠️ Never let field dry out completely during panicle initiation — this causes spikelet sterility.`
+    },
+    {
+      keywords: ['disease', 'sakit', 'blast', 'blight', 'spot', 'rot', 'fungus', 'bacteria', 'virus'],
+      response: `Common rice diseases:<br><br>🍄 <strong>Rice Blast</strong> — Diamond-shaped lesions. Apply tricyclazole fungicide. Avoid excess nitrogen.<br>🍄 <strong>Brown Spot</strong> — Oval brown spots. Apply mancozeb. Correct potassium deficiency.<br>🦠 <strong>Bacterial Leaf Blight</strong> — Water-soaked margins turning yellow-white. Use resistant varieties. Apply copper bactericide.<br><br>💡 Use the Disease Detection feature to scan your crop leaves for accurate diagnosis!`
+    },
+    {
+      keywords: ['corn', 'mais', 'maize'],
+      response: `Corn farming tips:<br><br>🌽 <strong>Planting</strong> — Space 75cm x 25cm. Plant 2 seeds per hill, thin to 1 after germination.<br>⚗️ <strong>Fertilizer</strong> — Apply 14-14-14 at planting, urea at knee-high stage (V6).<br>🐛 <strong>Key pest</strong> — Fall Armyworm (FAW) is the biggest threat. Apply spinosad or chlorpyrifos at early infestation.<br>🌾 <strong>Harvest</strong> — 90–100 days. Dry to 13–14% moisture before storage.`
+    },
+    {
+      keywords: ['onion', 'sibuyas', 'bulb'],
+      response: `Onion farming tips:<br><br>🧅 <strong>Seedbed</strong> — Sow seeds in raised beds. Transplant at 40–45 days old.<br>⚗️ <strong>Fertilizer</strong> — High nitrogen early, shift to potassium and phosphorus during bulb development.<br>🐛 <strong>Key pest</strong> — Thrips cause silvery streaks on leaves. Apply spinosad or abamectin.<br>🍄 <strong>Key disease</strong> — Purple blotch (Alternaria). Apply mancozeb preventively.<br>🌾 <strong>Harvest</strong> — When 50–75% of tops fall naturally. Cure in field 5–7 days.`
+    },
+    {
+      keywords: ['weather', 'rain', 'ulan', 'temperature', 'humidity', 'forecast', 'panahon'],
+      response: `Weather affects farming significantly:<br><br>🌧️ <strong>Before heavy rain</strong> — Delay fertilizer and pesticide application to prevent runoff.<br>☀️ <strong>High temperature (>35°C)</strong> — Increase irrigation frequency. Apply mulch to conserve soil moisture.<br>💧 <strong>High humidity (>85%)</strong> — Monitor for fungal diseases. Improve air circulation by proper spacing.<br><br>Check the Weather page for real-time alerts specific to your location!`
+    },
+    {
+      keywords: ['price', 'presyo', 'sell', 'market', 'magbenta', 'kilo', 'palay'],
+      response: `Current palay prices (approximate):<br><br>💰 <strong>Dry palay</strong> — ₱19–22 per kilo (farm gate)<br>💰 <strong>Wet palay</strong> — ₱14–17 per kilo<br>💰 <strong>Corn (dry)</strong> — ₱12–15 per kilo<br>💰 <strong>Onion</strong> — ₱40–80 per kilo (highly variable)<br><br>💡 Check your local NFA or DA office for current buying prices. Prices vary by region and season.`
+    },
+    {
+      keywords: ['hello', 'hi', 'kumusta', 'magandang', 'good morning', 'good afternoon', 'kamusta'],
+      response: `Kumusta! 👋 I'm here to help you with your farm.<br><br>You can ask me about:<br>🌿 Crop diseases and treatment<br>⚗️ Fertilizer timing and dosage<br>🐛 Pest identification and control<br>💧 Irrigation management<br>🌾 Harvest timing<br>🌽 Corn and onion farming<br><br>Ano ang iyong tanong?`
+    }
+  ];
+
+  const defaultResponse = `Pasensya na, hindi ko pa naiintindihan ang iyong tanong. 😅<br><br>Try asking about:<br>• <em>"When should I fertilize my rice?"</em><br>• <em>"My leaves have brown spots"</em><br>• <em>"How to control stem borer?"</em><br>• <em>"When to harvest corn?"</em><br><br>Or use the suggestion buttons below!`;
+
+  function getResponse(message) {
+    const lower = message.toLowerCase();
+    for (const intent of intents) {
+      if (intent.keywords.some(kw => lower.includes(kw))) {
+        return intent.response;
+      }
+    }
+    return defaultResponse;
+  }
+
+  function addMessage(text, sender) {
+    const container = document.getElementById('chatMessages');
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble ' + sender;
+    const senderLabel = sender === 'bot' ? '🤖 AgriSmart' : 'You';
+    bubble.innerHTML = `<div class="bubble-sender">${senderLabel}</div>${text}`;
+    container.appendChild(bubble);
+    container.scrollTop = container.scrollHeight;
+    return bubble;
+  }
+
+  function showTyping() {
+    const container = document.getElementById('chatMessages');
+    const typing = document.createElement('div');
+    typing.className = 'typing-indicator';
+    typing.id = 'typingIndicator';
+    typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    container.appendChild(typing);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typingIndicator');
+    if (el) el.remove();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+    input.value = '';
+
+    showTyping();
+    const delay = 800 + Math.random() * 700;
+    setTimeout(() => {
+      removeTyping();
+      const response = getResponse(text);
+      addMessage(response, 'bot');
+    }, delay);
+  }
+
+  function sendSuggestion(btn) {
+    const text = btn.textContent.replace(/^[^\w\s]*/, '').trim();
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter') sendMessage();
+  }
+</script>
+
+</body>
+</html>
