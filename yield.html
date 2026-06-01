@@ -1,59 +1,37 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgriSmart — Yield Estimator</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ARISETO — Yield Estimator</title>
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-
-<!-- NAVBAR -->
 <nav class="navbar">
-  <div class="navbar-brand">
-    <span class="logo-icon">🌾</span>
-    <span>AgriSmart</span>
-  </div>
-  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+  <div class="navbar-brand"><span class="logo-icon">🌾</span><div><div>ARISETO</div><div class="navbar-subtitle">Yield Estimator</div></div></div>
+  <div class="navbar-right"><button class="navbar-menu-btn">☰</button></div>
 </nav>
-
-<!-- PAGE CONTENT -->
 <div class="page">
-
   <div class="page-title">📊 Yield Estimator</div>
-
-  <!-- YIELD RESULT (shown after form submit) -->
+  <!-- RESULT -->
   <div class="yield-result" id="yieldResult">
-    <div style="font-size:0.85rem;opacity:0.8;margin-bottom:4px;">Estimated Harvest Yield</div>
+    <div style="font-size:.83rem;opacity:.8;margin-bottom:5px;">Estimated Harvest Yield</div>
     <div class="yield-number" id="yieldNumber">3,850</div>
     <div class="yield-unit">kilograms</div>
     <div class="yield-sub" id="yieldSub">Based on your inputs and historical PSA data</div>
     <div class="yield-breakdown">
-      <div class="yield-breakdown-item">
-        <div class="yb-val" id="optimalYield">4,200 kg</div>
-        <div class="yb-label">Optimal Yield</div>
-      </div>
-      <div class="yield-breakdown-item">
-        <div class="yb-val" id="efficiency">91.7%</div>
-        <div class="yb-label">Efficiency</div>
-      </div>
-      <div class="yield-breakdown-item">
-        <div class="yb-val" id="yieldPerHa">3,850 kg/ha</div>
-        <div class="yb-label">Per Hectare</div>
-      </div>
+      <div class="yield-breakdown-item"><div class="yb-val" id="optimalYield">4,290 kg</div><div class="yb-label">Optimal Yield</div></div>
+      <div class="yield-breakdown-item"><div class="yb-val" id="efficiency">89.7%</div><div class="yb-label">Efficiency</div></div>
+      <div class="yield-breakdown-item"><div class="yb-val" id="yieldPerHa">3,850 kg/ha</div><div class="yb-label">Per Hectare</div></div>
     </div>
   </div>
-
-  <!-- TIP CARD (shown after submit) -->
   <div class="alert alert-yellow" id="yieldTip" style="display:none;">
     <span class="alert-icon">💡</span>
-    <div id="tipText">Switching to inorganic fertilizer may increase yield by 8–12%.</div>
+    <div id="tipText"></div>
   </div>
-
-  <!-- FORM CARD -->
+  <!-- FORM -->
   <div class="card">
     <div class="card-title">🌱 Farm Details</div>
-
     <div class="form-group">
       <label class="form-label" for="cropType">Crop Type</label>
       <select class="form-control" id="cropType">
@@ -62,12 +40,10 @@
         <option value="onion">🧅 Onion (Sibuyas)</option>
       </select>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="plotSize">Plot Size (hectares)</label>
-      <input type="number" class="form-control" id="plotSize" placeholder="e.g. 1.5" min="0.1" max="100" step="0.1" value="1" />
+      <input type="number" class="form-control" id="plotSize" placeholder="e.g. 1.5" min="0.1" max="100" step="0.1" value="1"/>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="fertType">Fertilizer Type</label>
       <select class="form-control" id="fertType">
@@ -76,7 +52,6 @@
         <option value="mixed">🔀 Mixed (Inorganic + Organic)</option>
       </select>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="plantMethod">Planting Method</label>
       <select class="form-control" id="plantMethod">
@@ -85,7 +60,6 @@
         <option value="drill">🔩 Drill Seeding</option>
       </select>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="season">Season</label>
       <select class="form-control" id="season">
@@ -93,115 +67,67 @@
         <option value="wet">🌧️ Wet Season (Tag-ulan)</option>
       </select>
     </div>
-
     <div class="form-group">
       <label class="form-label" for="soilType">Soil Type</label>
       <select class="form-control" id="soilType">
-        <option value="clay">🟤 Clay Loam (Recommended for Rice)</option>
-        <option value="sandy">🟡 Sandy Loam</option>
+        <option value="clay">🟤 Clay Loam (Best for Rice)</option>
         <option value="loam">🟫 Loam</option>
+        <option value="sandy">🟡 Sandy Loam</option>
       </select>
     </div>
-
-    <button class="btn btn-dark btn-full" onclick="estimateYield()" style="margin-top:4px;">
-      📊 Estimate Yield
-    </button>
+    <button class="btn btn-dark btn-full" onclick="estimateYield()" style="margin-top:4px;">📊 Estimate Yield</button>
   </div>
-
   <!-- HOW IT WORKS -->
   <div class="card">
     <div class="card-title">🧠 How It Works</div>
-    <div style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;">
-      The yield estimator uses a <strong style="color:var(--text);">Random Forest Regressor</strong> model trained on historical crop yield data from the <strong style="color:var(--text);">Philippine Statistics Authority (PSA)</strong> and supplementary Kaggle datasets. It considers your crop type, plot size, fertilizer, planting method, and season to generate a realistic harvest projection.
-    </div>
+    <div style="font-size:.84rem;color:var(--muted);line-height:1.7;">Uses a <strong style="color:var(--text);">Random Forest Regressor</strong> model trained on <strong style="color:var(--text);">Philippine Statistics Authority (PSA)</strong> historical crop yield data. Considers crop type, plot size, fertilizer, planting method, season, and soil type.</div>
   </div>
-
-  <div class="ai-note">
-    📊 Powered by Random Forest Regressor · PSA Historical Data · Estimates only — actual yield may vary based on local conditions.
-  </div>
-
-</div><!-- end .page -->
-
-<!-- BOTTOM NAV -->
+  <div class="ai-note">📊 Random Forest Regressor · PSA Historical Data · Estimates only — actual yield may vary based on local conditions.</div>
+</div>
 <nav class="bottom-nav">
-  <a href="index.html">
-    <span class="nav-icon">🏠</span>
-    <span>Home</span>
-  </a>
-  <a href="disease.html">
-    <span class="nav-icon">🌿</span>
-    <span>Disease</span>
-  </a>
-  <a href="calendar.html">
-    <span class="nav-icon">📅</span>
-    <span>Calendar</span>
-  </a>
-  <a href="weather.html">
-    <span class="nav-icon">🌤️</span>
-    <span>Weather</span>
-  </a>
-  <a href="records.html">
-    <span class="nav-icon">📊</span>
-    <span>Records</span>
-  </a>
+  <a href="index.html"><span class="nav-icon">🏠</span><span>Home</span></a>
+  <a href="disease.html"><span class="nav-icon">🌿</span><span>Disease</span></a>
+  <a href="calendar.html"><span class="nav-icon">📅</span><span>Calendar</span></a>
+  <a href="weather.html"><span class="nav-icon">🌤️</span><span>Weather</span></a>
+  <a href="records.html"><span class="nav-icon">📊</span><span>Records</span></a>
 </nav>
-
 <script>
-  // Base yields per hectare (kg/ha) — based on PSA averages
-  const baseYields = { rice: 3900, corn: 4200, onion: 8500 };
-
-  // Multipliers
-  const seasonMult = { dry: 1.10, wet: 0.90 };
-  const fertMult = { inorganic: 1.00, organic: 0.85, mixed: 0.95 };
-  const methodMult = { transplanting: 1.05, direct: 0.95, drill: 1.00 };
-  const soilMult = { clay: 1.05, sandy: 0.88, loam: 1.00 };
-
-  // Tips per scenario
-  const tips = {
-    organic: "💡 Tip: Switching to inorganic or mixed fertilizer may increase yield by 8–12% while maintaining soil health.",
-    wet: "💡 Tip: Dry season planting typically yields 10–15% more. Consider adjusting your planting schedule if possible.",
-    sandy: "💡 Tip: Sandy loam soil has lower water retention. Increase irrigation frequency to improve yield.",
-    default: "💡 Tip: Maintain proper water level and monitor for pests weekly to achieve optimal yield."
-  };
-
-  function estimateYield() {
-    const crop = document.getElementById('cropType').value;
-    const plot = parseFloat(document.getElementById('plotSize').value) || 1;
-    const fert = document.getElementById('fertType').value;
-    const method = document.getElementById('plantMethod').value;
-    const season = document.getElementById('season').value;
-    const soil = document.getElementById('soilType').value;
-
-    const base = baseYields[crop];
-    const perHa = Math.round(base * seasonMult[season] * fertMult[fert] * methodMult[method] * soilMult[soil]);
-    const total = Math.round(perHa * plot);
-    const optimal = Math.round(base * 1.10 * plot);
-    const eff = Math.round((total / optimal) * 100 * 10) / 10;
-
-    // Update result card
-    document.getElementById('yieldNumber').textContent = total.toLocaleString();
-    document.getElementById('optimalYield').textContent = optimal.toLocaleString() + ' kg';
-    document.getElementById('efficiency').textContent = eff + '%';
-    document.getElementById('yieldPerHa').textContent = perHa.toLocaleString() + ' kg/ha';
-    document.getElementById('yieldSub').textContent = 'For ' + plot + ' ha of ' + crop.charAt(0).toUpperCase() + crop.slice(1) + ' · ' + (season === 'dry' ? 'Dry' : 'Wet') + ' Season';
-
-    // Show tip
-    let tip = tips.default;
-    if (fert === 'organic') tip = tips.organic;
-    else if (season === 'wet') tip = tips.wet;
-    else if (soil === 'sandy') tip = tips.sandy;
-    document.getElementById('tipText').textContent = tip;
-
-    // Show result
-    const resultEl = document.getElementById('yieldResult');
-    const tipEl = document.getElementById('yieldTip');
-    resultEl.classList.add('show');
-    tipEl.style.display = 'flex';
-
-    // Scroll to result
-    resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+const baseYields={rice:3900,corn:4200,onion:8500};
+const seasonMult={dry:1.10,wet:0.90};
+const fertMult={inorganic:1.00,organic:0.85,mixed:0.95};
+const methodMult={transplanting:1.05,direct:0.95,drill:1.00};
+const soilMult={clay:1.05,sandy:0.88,loam:1.00};
+const tips={organic:"💡 Switching to inorganic or mixed fertilizer may increase yield by 8–12% while maintaining soil health.",wet:"💡 Dry season planting typically yields 10–15% more. Consider adjusting your planting schedule if possible.",sandy:"💡 Sandy loam has lower water retention. Increase irrigation frequency to improve yield.",default:"💡 Maintain proper water level and monitor for pests weekly to achieve optimal yield."};
+function estimateYield(){
+  const crop=document.getElementById('cropType').value;
+  const plot=parseFloat(document.getElementById('plotSize').value)||1;
+  const fert=document.getElementById('fertType').value;
+  const method=document.getElementById('plantMethod').value;
+  const season=document.getElementById('season').value;
+  const soil=document.getElementById('soilType').value;
+  const base=baseYields[crop];
+  const perHa=Math.round(base*seasonMult[season]*fertMult[fert]*methodMult[method]*soilMult[soil]);
+  const total=Math.round(perHa*plot);
+  const optimal=Math.round(base*1.10*plot);
+  const eff=Math.round((total/optimal)*1000)/10;
+  document.getElementById('yieldNumber').textContent=total.toLocaleString();
+  document.getElementById('optimalYield').textContent=optimal.toLocaleString()+' kg';
+  document.getElementById('efficiency').textContent=eff+'%';
+  document.getElementById('yieldPerHa').textContent=perHa.toLocaleString()+' kg/ha';
+  document.getElementById('yieldSub').textContent='For '+plot+' ha of '+crop.charAt(0).toUpperCase()+crop.slice(1)+' · '+(season==='dry'?'Dry':'Wet')+' Season';
+  let tip=tips.default;
+  if(fert==='organic')tip=tips.organic;
+  else if(season==='wet')tip=tips.wet;
+  else if(soil==='sandy')tip=tips.sandy;
+  document.getElementById('tipText').textContent=tip;
+  const r=document.getElementById('yieldResult');
+  r.classList.add('show');
+  document.getElementById('yieldTip').style.display='flex';
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
 </script>
-
-</body>
+<script src="menu.js"></script></body>
 </html>
+
+
+

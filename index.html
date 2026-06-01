@@ -1,193 +1,151 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgriSmart — Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ARISETO — Dashboard</title>
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-
-<!-- NAVBAR -->
 <nav class="navbar">
   <div class="navbar-brand">
     <span class="logo-icon">🌾</span>
-    <span>AgriSmart</span>
+    <div><div>ARISETO</div><div class="navbar-subtitle">Farm Management</div></div>
   </div>
-  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+  <div class="navbar-right">
+    <button class="navbar-menu-btn">☰</button>
+  </div>
 </nav>
-
-<!-- PAGE CONTENT -->
 <div class="page">
-
-  <!-- GREETING -->
-  <div style="margin-bottom:14px;">
-    <div style="font-size:0.82rem;color:var(--text-muted);">Magandang umaga,</div>
-    <div style="font-size:1.1rem;font-weight:700;">Magsasaka Juan 👋</div>
+  <!-- HERO -->
+  <div class="hero-banner">
+    <div style="font-size:.82rem;opacity:.8;margin-bottom:4px;">Magandang araw,</div>
+    <div style="font-size:1.3rem;font-weight:800;margin-bottom:2px;">Magsasaka Juan ��</div>
+    <div style="font-size:.82rem;opacity:.75;">San Miguel, Bulacan · Rice Season 2025</div>
   </div>
-
-  <!-- WEATHER & ALERTS CARD -->
-  <div class="card" style="margin-bottom:14px;">
+  <!-- WEATHER CARD -->
+  <div class="card">
     <div class="card-title">🌤️ Weather &amp; Alerts</div>
     <div class="weather-main">
       <div>
-        <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:2px;">📍 San Miguel, Bulacan</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-bottom:3px;">📍 San Miguel, Bulacan</div>
         <div class="weather-temp">32°C</div>
-        <div style="font-size:0.85rem;color:var(--text-muted);">Partly Cloudy · Feels like 36°C</div>
+        <div style="font-size:.83rem;color:var(--muted);">Partly Cloudy · Feels like 36°C</div>
       </div>
       <div class="weather-icon-big">⛅</div>
     </div>
     <div class="weather-details">
       <span class="weather-detail">💧 78%</span>
       <span class="weather-detail">💨 12 km/h</span>
-      <span class="weather-detail">🌧️ 0mm</span>
+      <span class="weather-detail">🌧️ 0 mm</span>
     </div>
     <div style="margin-top:12px;">
       <div class="alert alert-yellow">
         <span class="alert-icon">⚠️</span>
-        <div>
-          <strong>HEAVY RAIN ALERT!</strong>
-          Delay fertilizer application to avoid nutrient runoff. Expected Tuesday–Wednesday.
-        </div>
+        <div><strong>HEAVY RAIN ALERT!</strong>Delay fertilizer application to avoid nutrient runoff. Expected Tue–Wed.</div>
       </div>
     </div>
-    <a href="weather.html" style="font-size:0.82rem;color:var(--green-dark);font-weight:600;">View full forecast →</a>
+    <a href="weather.html" style="font-size:.82rem;color:var(--g2);font-weight:700;">View full forecast →</a>
   </div>
-
   <!-- QUICK ACTIONS -->
-  <div class="card-title" style="margin-bottom:8px;">⚡ Quick Actions</div>
+  <div class="card-title" style="margin-bottom:9px;">⚡ Quick Actions</div>
   <div class="quick-actions">
-    <a href="disease.html" class="quick-btn">
-      <span class="qb-icon">📷</span>
-      <span>Scan Disease</span>
-    </a>
-    <a href="chatbot.html" class="quick-btn">
-      <span class="qb-icon">🤖</span>
-      <span>AI Chatbot</span>
-    </a>
-    <a href="yield.html" class="quick-btn" style="background:var(--green-mid);">
-      <span class="qb-icon">📊</span>
-      <span>Yield Estimator</span>
-    </a>
-    <a href="records.html" class="quick-btn" style="background:var(--green-mid);">
-      <span class="qb-icon">📋</span>
-      <span>Farm Records</span>
-    </a>
+    <a href="disease.html" class="quick-btn"><span class="qb-icon">📷</span><span>Scan Disease</span></a>
+    <a href="chatbot.html" class="quick-btn"><span class="qb-icon">🤖</span><span>AI Chatbot</span></a>
+    <a href="yield.html" class="quick-btn alt"><span class="qb-icon">📊</span><span>Yield Estimator</span></a>
+    <a href="records.html" class="quick-btn alt"><span class="qb-icon">📋</span><span>Farm Records</span></a>
   </div>
-
   <!-- DASHBOARD OVERVIEW -->
   <div class="card">
     <div class="section-header">
-      <div class="card-title" style="margin-bottom:0;">📈 Dashboard Overview</div>
-      <a href="records.html" class="see-all">See all</a>
+      <div class="card-title" style="margin-bottom:0;">📈 Season Overview</div>
+      <a href="records.html" class="see-all">See all →</a>
     </div>
-    <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;">Your current rice season (Wet 2025)</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:13px;">Rice · Wet Season 2025</div>
     <div class="mini-chart">
       <div class="bar-wrap">
-        <div class="bar-value" style="color:var(--red);">₱15,200</div>
-        <div class="bar bar-red" style="height:45px;"></div>
-        <div class="bar-label">Total Expenses</div>
+        <div class="bar-value" style="color:var(--r2);">₱15,200</div>
+        <div class="bar bar-red" style="height:48px;"></div>
+        <div class="bar-label">Expenses</div>
       </div>
       <div class="bar-wrap">
-        <div class="bar-value" style="color:var(--green-dark);">₱38,500</div>
-        <div class="bar bar-green" style="height:75px;"></div>
-        <div class="bar-label">Expected Income</div>
+        <div class="bar-value" style="color:var(--g1);">₱38,500</div>
+        <div class="bar bar-green" style="height:78px;"></div>
+        <div class="bar-label">Income</div>
       </div>
       <div class="bar-wrap">
-        <div class="bar-value" style="color:var(--blue);">₱23,300</div>
-        <div class="bar" style="height:60px;background:#1565C0;border-radius:6px 6px 0 0;"></div>
+        <div class="bar-value" style="color:var(--b2);">₱23,300</div>
+        <div class="bar bar-blue" style="height:62px;"></div>
         <div class="bar-label">Net Profit</div>
       </div>
     </div>
   </div>
-
   <!-- CROP CALENDAR PREVIEW -->
-  <div class="card" style="margin-bottom:14px;">
+  <div class="card">
     <div class="section-header">
       <div class="card-title" style="margin-bottom:0;">📅 Crop Calendar</div>
       <a href="calendar.html" class="see-all">View all →</a>
     </div>
-    <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">Rice · Wet Season 2025</div>
-
-    <div class="timeline-card yellow" style="margin-bottom:8px;">
-      <div class="timeline-week">Week 5–6</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:11px;">Rice · Wet Season 2025</div>
+    <div class="timeline-card yellow" style="margin-bottom:9px;">
+      <div class="timeline-week">⚗️ Week 5–6</div>
       <div class="timeline-title">Fertilizer Application</div>
-      <div class="timeline-desc">Apply urea at tillering stage. Ensure proper water level.</div>
+      <div class="timeline-desc">Apply urea at tillering stage. Maintain proper water level.</div>
       <div class="timeline-footer">
         <span class="badge badge-yellow">🔄 In Progress</span>
-        <span style="font-size:0.78rem;color:var(--text-muted);">Due: Jun 5</span>
+        <span style="font-size:.77rem;color:var(--muted);">Due: Jun 5</span>
       </div>
     </div>
-
     <div class="timeline-card orange" style="margin-bottom:0;">
-      <div class="timeline-week">Week 7–8</div>
+      <div class="timeline-week">🔍 Week 7–8</div>
       <div class="timeline-title">Pest Monitoring</div>
       <div class="timeline-desc">Check for stem borers and leaf folders.</div>
       <div class="timeline-footer">
         <span class="badge badge-gray">⏳ Upcoming</span>
-        <span style="font-size:0.78rem;color:var(--text-muted);">Starts: Jun 12</span>
+        <span style="font-size:.77rem;color:var(--muted);">Starts: Jun 12</span>
       </div>
     </div>
   </div>
-
   <!-- RECENT ACTIVITY -->
   <div class="card">
     <div class="card-title">🕐 Recent Activity</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <div style="display:flex;align-items:center;gap:10px;font-size:0.85rem;">
-        <span style="font-size:1.1rem;">🌿</span>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:38px;height:38px;background:var(--rp);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🌿</div>
         <div style="flex:1;">
-          <div style="font-weight:600;">Disease scan completed</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">Rice Blast detected · 2 hours ago</div>
+          <div style="font-weight:700;font-size:.88rem;">Disease scan completed</div>
+          <div style="color:var(--muted);font-size:.76rem;">Rice Blast detected · 2 hours ago</div>
         </div>
         <span class="badge badge-red">Disease</span>
       </div>
-      <div class="divider" style="margin:4px 0;"></div>
-      <div style="display:flex;align-items:center;gap:10px;font-size:0.85rem;">
-        <span style="font-size:1.1rem;">💰</span>
+      <div class="divider" style="margin:2px 0;"></div>
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:38px;height:38px;background:var(--bp);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">💰</div>
         <div style="flex:1;">
-          <div style="font-weight:600;">Expense logged</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">Fertilizer ₱2,400 · Yesterday</div>
+          <div style="font-weight:700;font-size:.88rem;">Expense logged</div>
+          <div style="color:var(--muted);font-size:.76rem;">Fertilizer ₱2,400 · Yesterday</div>
         </div>
         <span class="badge badge-blue">Record</span>
       </div>
-      <div class="divider" style="margin:4px 0;"></div>
-      <div style="display:flex;align-items:center;gap:10px;font-size:0.85rem;">
-        <span style="font-size:1.1rem;">📊</span>
+      <div class="divider" style="margin:2px 0;"></div>
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:38px;height:38px;background:var(--gp);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📊</div>
         <div style="flex:1;">
-          <div style="font-weight:600;">Yield estimated</div>
-          <div style="color:var(--text-muted);font-size:0.78rem;">3,850 kg projected · 3 days ago</div>
+          <div style="font-weight:700;font-size:.88rem;">Yield estimated</div>
+          <div style="color:var(--muted);font-size:.76rem;">3,850 kg projected · 3 days ago</div>
         </div>
         <span class="badge badge-green">Yield</span>
       </div>
     </div>
   </div>
-
-</div><!-- end .page -->
-
-<!-- BOTTOM NAV -->
+</div>
 <nav class="bottom-nav">
-  <a href="index.html" class="active">
-    <span class="nav-icon">🏠</span>
-    <span>Home</span>
-  </a>
-  <a href="disease.html">
-    <span class="nav-icon">🌿</span>
-    <span>Disease</span>
-  </a>
-  <a href="calendar.html">
-    <span class="nav-icon">📅</span>
-    <span>Calendar</span>
-  </a>
-  <a href="weather.html">
-    <span class="nav-icon">🌤️</span>
-    <span>Weather</span>
-  </a>
-  <a href="records.html">
-    <span class="nav-icon">📊</span>
-    <span>Records</span>
-  </a>
+  <a href="index.html" class="active"><span class="nav-icon">🏠</span><span>Home</span></a>
+  <a href="disease.html"><span class="nav-icon">🌿</span><span>Disease</span></a>
+  <a href="calendar.html"><span class="nav-icon">📅</span><span>Calendar</span></a>
+  <a href="weather.html"><span class="nav-icon">🌤️</span><span>Weather</span></a>
+  <a href="records.html"><span class="nav-icon">📊</span><span>Records</span></a>
 </nav>
-
-</body>
+<script src="menu.js"></script></body>
 </html>
+

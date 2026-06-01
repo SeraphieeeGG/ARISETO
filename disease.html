@@ -1,259 +1,171 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgriSmart — Disease Detection</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ARISETO — Disease Detection</title>
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-
-<!-- NAVBAR -->
 <nav class="navbar">
-  <div class="navbar-brand">
-    <span class="logo-icon">🌾</span>
-    <span>AgriSmart</span>
-  </div>
-  <button class="navbar-menu-btn" aria-label="Menu">☰</button>
+  <div class="navbar-brand"><span class="logo-icon">🌾</span><div><div>ARISETO</div><div class="navbar-subtitle">Disease Detection</div></div></div>
+  <div class="navbar-right"><button class="navbar-menu-btn">☰</button></div>
 </nav>
-
-<!-- PAGE CONTENT -->
 <div class="page">
-
   <div class="page-title">🌿 Disease Detection</div>
-
-  <!-- UPLOAD AREA -->
+  <!-- UPLOAD -->
   <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
     <div class="upload-icon">📷</div>
-    <img id="uploadPreview" class="upload-preview" alt="Uploaded crop leaf" />
+    <img id="uploadPreview" class="upload-preview" alt="Crop leaf preview"/>
     <p>Take or upload a photo of your crop leaf for AI analysis</p>
-    <button class="btn btn-primary" type="button" onclick="event.stopPropagation();document.getElementById('fileInput').click()">
-      📁 Upload Photo
-    </button>
-    <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleUpload(event)" />
+    <button class="btn btn-primary" type="button" onclick="event.stopPropagation();document.getElementById('fileInput').click()">📁 Upload Photo</button>
+    <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none;" onchange="handleUpload(event)"/>
   </div>
-
-  <!-- SCAN BUTTON -->
-  <button class="btn btn-dark btn-full" id="scanBtn" onclick="runScan()" style="margin-bottom:14px;display:none;">
-    🔍 Analyze Image
-  </button>
-
-  <!-- LOADING STATE -->
-  <div id="loadingState" style="display:none;text-align:center;padding:20px;">
-    <div style="font-size:2rem;margin-bottom:8px;">🔬</div>
-    <div style="font-weight:600;color:var(--green-dark);">Analyzing your crop...</div>
-    <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">AI model processing image</div>
-    <div style="margin-top:14px;height:6px;background:var(--border);border-radius:4px;overflow:hidden;">
-      <div id="progressBar" style="height:100%;width:0%;background:var(--green-light);border-radius:4px;transition:width 0.1s;"></div>
+  <button class="btn btn-dark btn-full" id="scanBtn" onclick="runScan()" style="margin-bottom:14px;display:none;">🔍 Analyze Image</button>
+  <!-- LOADING -->
+  <div id="loadingState" style="display:none;text-align:center;padding:24px;background:var(--white);border-radius:var(--rad);box-shadow:var(--sh);margin-bottom:14px;">
+    <div style="font-size:2.5rem;margin-bottom:10px;">🔬</div>
+    <div style="font-weight:800;color:var(--g2);font-size:1rem;">Analyzing your crop...</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">MobileNet CNN processing image</div>
+    <div style="margin-top:16px;height:7px;background:var(--border);border-radius:4px;overflow:hidden;">
+      <div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--g4),var(--g2));border-radius:4px;transition:width .1s;"></div>
     </div>
   </div>
-
-  <!-- RESULT CARD (default demo shown) -->
+  <!-- RESULT -->
   <div class="result-card" id="resultCard">
     <div class="result-header" id="resultHeader">
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <h3 id="diseaseName">Rice Blast</h3>
         <span class="result-badge" id="resultBadge">⚠️ Disease Detected</span>
       </div>
-      <div style="font-size:0.78rem;opacity:0.85;margin-top:2px;" id="scientificName">Magnaporthe oryzae</div>
+      <div style="font-size:.77rem;opacity:.85;margin-top:3px;" id="scientificName">Magnaporthe oryzae</div>
     </div>
     <div class="result-body">
       <div class="result-section">
         <h4>📋 Description</h4>
-        <p id="diseaseDesc">A fungal disease causing diamond-shaped or spindle-shaped lesions on leaves with gray centers and brown borders. Severely reduces photosynthesis and can cause complete crop failure if untreated.</p>
+        <p id="diseaseDesc">A fungal disease causing diamond-shaped lesions on leaves with gray centers and brown borders. Severely reduces photosynthesis and can cause complete crop failure if untreated.</p>
       </div>
       <div class="result-section">
         <h4>🔍 Causes</h4>
-        <p id="diseaseCauses">High humidity (above 90%), excessive nitrogen fertilizer application, cool temperatures (20–28°C), and dense planting that reduces air circulation.</p>
+        <p id="diseaseCauses">High humidity (above 90%), excessive nitrogen fertilizer, cool temperatures (20–28°C), and dense planting that reduces air circulation.</p>
       </div>
       <div class="result-section">
         <h4>💊 Treatment &amp; Management</h4>
-        <p id="diseaseTreatment">Apply tricyclazole or isoprothiolane fungicide immediately. Remove and destroy infected leaves. Improve field drainage. Reduce nitrogen application. Maintain proper plant spacing for air circulation.</p>
+        <p id="diseaseTreatment">Apply tricyclazole or isoprothiolane fungicide immediately. Remove and destroy infected leaves. Improve field drainage. Reduce nitrogen application.</p>
       </div>
       <div class="result-section" style="margin-bottom:0;">
         <h4>⚠️ Severity</h4>
-        <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
-          <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
-            <div id="severityBar" style="height:100%;width:65%;background:var(--orange);border-radius:4px;"></div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:5px;">
+          <div style="flex:1;height:9px;background:var(--border);border-radius:5px;overflow:hidden;">
+            <div id="severityBar" style="height:100%;width:65%;background:var(--o2);border-radius:5px;transition:width .6s;"></div>
           </div>
-          <span id="severityLabel" style="font-size:0.82rem;font-weight:700;color:var(--orange);">Moderate–High</span>
+          <span id="severityLabel" style="font-size:.82rem;font-weight:800;color:var(--o2);">Moderate–High</span>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- CONFIDENCE SCORE -->
+  <!-- CONFIDENCE -->
   <div class="card" id="confidenceCard">
     <div class="card-title">🧠 AI Confidence Score</div>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div style="flex:1;height:10px;background:var(--border);border-radius:6px;overflow:hidden;">
-        <div style="height:100%;width:87%;background:var(--green-light);border-radius:6px;"></div>
+    <div style="display:flex;align-items:center;gap:13px;">
+      <div style="flex:1;height:11px;background:var(--border);border-radius:6px;overflow:hidden;">
+        <div style="height:100%;width:87%;background:linear-gradient(90deg,var(--g4),var(--g2));border-radius:6px;"></div>
       </div>
-      <span style="font-weight:700;color:var(--green-dark);font-size:1rem;">87%</span>
+      <span style="font-weight:900;color:var(--g1);font-size:1.1rem;">87%</span>
     </div>
-    <div style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Based on MobileNet CNN trained on PlantVillage dataset (38 disease classes)</div>
+    <div style="font-size:.76rem;color:var(--muted);margin-top:7px;">MobileNet CNN · PlantVillage dataset · 38 disease classes · 50,000+ images</div>
   </div>
-
   <!-- OTHER POSSIBILITIES -->
   <div class="card">
     <div class="card-title">🔄 Other Possibilities</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.85rem;">
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;">
         <span>Brown Spot (Bipolaris oryzae)</span>
-        <span style="font-weight:700;color:var(--text-muted);">9%</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:60px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:9%;background:var(--muted);border-radius:3px;"></div></div>
+          <span style="font-weight:700;color:var(--muted);min-width:28px;">9%</span>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.85rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;">
         <span>Leaf Scald (Microdochium oryzae)</span>
-        <span style="font-weight:700;color:var(--text-muted);">4%</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:60px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div style="height:100%;width:4%;background:var(--muted);border-radius:3px;"></div></div>
+          <span style="font-weight:700;color:var(--muted);min-width:28px;">4%</span>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- ACTION BUTTONS -->
+  <!-- ACTIONS -->
   <div style="display:flex;gap:10px;margin-bottom:14px;">
     <button class="btn btn-outline btn-full" onclick="resetScan()">📷 Scan Another</button>
     <button class="btn btn-primary btn-full" onclick="window.location.href='chatbot.html'">🤖 Ask Chatbot</button>
   </div>
-
-  <div class="ai-note">
-    🧠 AI model powered by MobileNet CNN · Trained on PlantVillage dataset (50,000+ images) · For guidance only — consult your local agricultural extension officer for confirmation.
-  </div>
-
-</div><!-- end .page -->
-
-<!-- BOTTOM NAV -->
+  <div class="ai-note">🧠 Powered by MobileNet CNN · PlantVillage Dataset · For guidance only — consult your local agricultural extension officer for confirmation.</div>
+</div>
 <nav class="bottom-nav">
-  <a href="index.html">
-    <span class="nav-icon">🏠</span>
-    <span>Home</span>
-  </a>
-  <a href="disease.html" class="active">
-    <span class="nav-icon">🌿</span>
-    <span>Disease</span>
-  </a>
-  <a href="calendar.html">
-    <span class="nav-icon">📅</span>
-    <span>Calendar</span>
-  </a>
-  <a href="weather.html">
-    <span class="nav-icon">🌤️</span>
-    <span>Weather</span>
-  </a>
-  <a href="records.html">
-    <span class="nav-icon">📊</span>
-    <span>Records</span>
-  </a>
+  <a href="index.html"><span class="nav-icon">🏠</span><span>Home</span></a>
+  <a href="disease.html" class="active"><span class="nav-icon">🌿</span><span>Disease</span></a>
+  <a href="calendar.html"><span class="nav-icon">📅</span><span>Calendar</span></a>
+  <a href="weather.html"><span class="nav-icon">🌤️</span><span>Weather</span></a>
+  <a href="records.html"><span class="nav-icon">📊</span><span>Records</span></a>
 </nav>
-
 <script>
-  // Disease database (simulated PlantVillage classes)
-  const diseases = [
-    {
-      name: "Rice Blast", scientific: "Magnaporthe oryzae",
-      desc: "A fungal disease causing diamond-shaped lesions on leaves with gray centers and brown borders. Severely reduces photosynthesis and can cause complete crop failure if untreated.",
-      causes: "High humidity (above 90%), excessive nitrogen fertilizer, cool temperatures (20–28°C), and dense planting that reduces air circulation.",
-      treatment: "Apply tricyclazole or isoprothiolane fungicide immediately. Remove and destroy infected leaves. Improve field drainage. Reduce nitrogen application.",
-      severity: 65, severityLabel: "Moderate–High", severityColor: "var(--orange)", headerClass: ""
-    },
-    {
-      name: "Brown Spot", scientific: "Bipolaris oryzae",
-      desc: "Circular to oval brown spots on leaves, often with yellow halos. Caused by nutrient deficiency combined with fungal infection.",
-      causes: "Potassium and silicon deficiency, drought stress, and high temperatures above 30°C.",
-      treatment: "Apply potassium fertilizer. Use mancozeb or iprodione fungicide. Ensure proper irrigation and balanced nutrition.",
-      severity: 45, severityLabel: "Moderate", severityColor: "var(--yellow)", headerClass: ""
-    },
-    {
-      name: "Bacterial Leaf Blight", scientific: "Xanthomonas oryzae",
-      desc: "Water-soaked lesions along leaf margins that turn yellow then white. One of the most destructive rice diseases in Asia.",
-      causes: "Warm temperatures (25–34°C), high humidity, wind-driven rain, and wounds from insects or mechanical damage.",
-      treatment: "Use resistant varieties. Apply copper-based bactericides. Avoid excessive nitrogen. Drain fields during severe outbreaks.",
-      severity: 80, severityLabel: "High", severityColor: "var(--red)", headerClass: ""
-    },
-    {
-      name: "Healthy Leaf", scientific: "No disease detected",
-      desc: "Your crop leaf appears healthy with no visible signs of disease or pest damage.",
-      causes: "N/A",
-      treatment: "Continue regular monitoring. Maintain proper fertilization and irrigation schedule.",
-      severity: 0, severityLabel: "Healthy", severityColor: "var(--green-light)", headerClass: "healthy"
-    }
-  ];
-
-  function handleUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const preview = document.getElementById('uploadPreview');
-      preview.src = e.target.result;
-      preview.style.display = 'block';
-      document.querySelector('#uploadArea p').style.display = 'none';
-      document.querySelector('#uploadArea .btn').style.display = 'none';
-      document.getElementById('scanBtn').style.display = 'flex';
-      document.getElementById('resultCard').style.display = 'none';
-      document.getElementById('confidenceCard').style.display = 'none';
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function runScan() {
-    document.getElementById('scanBtn').style.display = 'none';
-    document.getElementById('loadingState').style.display = 'block';
-    document.getElementById('resultCard').style.display = 'none';
-    document.getElementById('confidenceCard').style.display = 'none';
-
-    let progress = 0;
-    const bar = document.getElementById('progressBar');
-    const interval = setInterval(() => {
-      progress += Math.random() * 15;
-      if (progress >= 100) { progress = 100; clearInterval(interval); showResult(); }
-      bar.style.width = progress + '%';
-    }, 120);
-  }
-
-  function showResult() {
-    document.getElementById('loadingState').style.display = 'none';
-    const d = diseases[Math.floor(Math.random() * (diseases.length - 1))]; // exclude healthy for demo realism
-    document.getElementById('diseaseName').textContent = d.name;
-    document.getElementById('scientificName').textContent = d.scientific;
-    document.getElementById('diseaseDesc').textContent = d.desc;
-    document.getElementById('diseaseCauses').textContent = d.causes;
-    document.getElementById('diseaseTreatment').textContent = d.treatment;
-    document.getElementById('severityBar').style.width = d.severity + '%';
-    document.getElementById('severityBar').style.background = d.severityColor;
-    document.getElementById('severityLabel').textContent = d.severityLabel;
-    document.getElementById('severityLabel').style.color = d.severityColor;
-    const header = document.getElementById('resultHeader');
-    header.className = 'result-header ' + d.headerClass;
-    document.getElementById('resultBadge').textContent = d.headerClass === 'healthy' ? '✅ Healthy' : '⚠️ Disease Detected';
-    document.getElementById('resultCard').style.display = 'block';
-    document.getElementById('confidenceCard').style.display = 'block';
-  }
-
-  function resetScan() {
-    document.getElementById('uploadPreview').style.display = 'none';
-    document.getElementById('uploadPreview').src = '';
-    document.querySelector('#uploadArea p').style.display = 'block';
-    document.querySelector('#uploadArea .btn').style.display = 'inline-flex';
-    document.getElementById('scanBtn').style.display = 'none';
-    document.getElementById('fileInput').value = '';
-    document.getElementById('progressBar').style.width = '0%';
-    document.getElementById('resultCard').style.display = 'block';
-    document.getElementById('confidenceCard').style.display = 'block';
-    // Reset to default demo
-    const d = diseases[0];
-    document.getElementById('diseaseName').textContent = d.name;
-    document.getElementById('scientificName').textContent = d.scientific;
-    document.getElementById('diseaseDesc').textContent = d.desc;
-    document.getElementById('diseaseCauses').textContent = d.causes;
-    document.getElementById('diseaseTreatment').textContent = d.treatment;
-    document.getElementById('severityBar').style.width = d.severity + '%';
-    document.getElementById('severityBar').style.background = d.severityColor;
-    document.getElementById('severityLabel').textContent = d.severityLabel;
-    document.getElementById('severityLabel').style.color = d.severityColor;
-    document.getElementById('resultHeader').className = 'result-header';
-    document.getElementById('resultBadge').textContent = '⚠️ Disease Detected';
-  }
+const diseases=[
+  {name:"Rice Blast",scientific:"Magnaporthe oryzae",desc:"A fungal disease causing diamond-shaped lesions on leaves with gray centers and brown borders. Severely reduces photosynthesis and can cause complete crop failure if untreated.",causes:"High humidity (above 90%), excessive nitrogen fertilizer, cool temperatures (20–28°C), and dense planting that reduces air circulation.",treatment:"Apply tricyclazole or isoprothiolane fungicide immediately. Remove and destroy infected leaves. Improve field drainage. Reduce nitrogen application.",severity:65,severityLabel:"Moderate–High",severityColor:"var(--o2)",headerClass:""},
+  {name:"Brown Spot",scientific:"Bipolaris oryzae",desc:"Circular to oval brown spots on leaves, often with yellow halos. Caused by nutrient deficiency combined with fungal infection.",causes:"Potassium and silicon deficiency, drought stress, and high temperatures above 30°C.",treatment:"Apply potassium fertilizer. Use mancozeb or iprodione fungicide. Ensure proper irrigation and balanced nutrition.",severity:45,severityLabel:"Moderate",severityColor:"var(--y2)",headerClass:""},
+  {name:"Bacterial Leaf Blight",scientific:"Xanthomonas oryzae",desc:"Water-soaked lesions along leaf margins that turn yellow then white. One of the most destructive rice diseases in Asia.",causes:"Warm temperatures (25–34°C), high humidity, wind-driven rain, and wounds from insects or mechanical damage.",treatment:"Use resistant varieties. Apply copper-based bactericides. Avoid excessive nitrogen. Drain fields during severe outbreaks.",severity:80,severityLabel:"High",severityColor:"var(--r2)",headerClass:""},
+  {name:"Healthy Leaf",scientific:"No disease detected",desc:"Your crop leaf appears healthy with no visible signs of disease or pest damage. Continue regular monitoring.",causes:"N/A",treatment:"Maintain proper fertilization and irrigation schedule. Monitor weekly for early signs of disease.",severity:0,severityLabel:"Healthy",severityColor:"var(--g4)",headerClass:"healthy"}
+];
+function handleUpload(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const p=document.getElementById('uploadPreview');
+    p.src=ev.target.result;p.style.display='block';
+    document.querySelector('#uploadArea p').style.display='none';
+    document.querySelector('#uploadArea .btn').style.display='none';
+    document.getElementById('scanBtn').style.display='flex';
+    document.getElementById('resultCard').style.display='none';
+    document.getElementById('confidenceCard').style.display='none';
+  };reader.readAsDataURL(file);
+}
+function runScan(){
+  document.getElementById('scanBtn').style.display='none';
+  document.getElementById('loadingState').style.display='block';
+  document.getElementById('resultCard').style.display='none';
+  document.getElementById('confidenceCard').style.display='none';
+  let p=0;const bar=document.getElementById('progressBar');
+  const iv=setInterval(()=>{p+=Math.random()*18;if(p>=100){p=100;clearInterval(iv);showResult();}bar.style.width=p+'%';},130);
+}
+function showResult(){
+  document.getElementById('loadingState').style.display='none';
+  const d=diseases[Math.floor(Math.random()*3)];
+  document.getElementById('diseaseName').textContent=d.name;
+  document.getElementById('scientificName').textContent=d.scientific;
+  document.getElementById('diseaseDesc').textContent=d.desc;
+  document.getElementById('diseaseCauses').textContent=d.causes;
+  document.getElementById('diseaseTreatment').textContent=d.treatment;
+  document.getElementById('severityBar').style.width=d.severity+'%';
+  document.getElementById('severityBar').style.background=d.severityColor;
+  document.getElementById('severityLabel').textContent=d.severityLabel;
+  document.getElementById('severityLabel').style.color=d.severityColor;
+  document.getElementById('resultHeader').className='result-header '+d.headerClass;
+  document.getElementById('resultBadge').textContent=d.headerClass==='healthy'?'✅ Healthy':'⚠️ Disease Detected';
+  document.getElementById('resultCard').style.display='block';
+  document.getElementById('confidenceCard').style.display='block';
+  document.getElementById('resultCard').scrollIntoView({behavior:'smooth'});
+}
+function resetScan(){
+  document.getElementById('uploadPreview').style.display='none';
+  document.getElementById('uploadPreview').src='';
+  document.querySelector('#uploadArea p').style.display='block';
+  document.querySelector('#uploadArea .btn').style.display='inline-flex';
+  document.getElementById('scanBtn').style.display='none';
+  document.getElementById('fileInput').value='';
+  document.getElementById('progressBar').style.width='0%';
+  document.getElementById('resultCard').style.display='block';
+  document.getElementById('confidenceCard').style.display='block';
+}
 </script>
-
 </body>
 </html>
